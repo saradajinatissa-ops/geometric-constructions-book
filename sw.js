@@ -1,4 +1,4 @@
-var CACHE_NAME = 'geomatrical-cons-book-v3';
+var CACHE_NAME = 'geomatrical-cons-book-v4';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,13 @@ var CORE_ASSETS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(CORE_ASSETS); })
+      .then(function (cache) {
+        return Promise.all(CORE_ASSETS.map(function (asset) {
+          return cache.add(asset).catch(function (error) {
+            console.warn('Could not cache offline asset:', asset, error);
+          });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });

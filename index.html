@@ -4,8 +4,10 @@
 <meta name="theme-color" content="#dde3e0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ජ්‍යාමිතික පොත">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/geocon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/geocon-512.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Serif+Sinhala:wght@700&display=swap">
 <style>
@@ -316,7 +318,8 @@ html.ph #installBtn span, html.ph #firstBtn span { display: none; }
       installBtn.disabled = true;
       return;
     }
-    window.alert('Android: Chrome මෙනුව (⋮) > Install app / Add to Home screen තෝරන්න. iPhone: Safari Share බටනය > Add to Home Screen තෝරන්න.');
+    var installUrl = 'https://saradajinatissa-ops.github.io/geometric-constructions-book/';
+    window.alert('මෙම link එකෙන් පොත open කරන්න:\n' + installUrl + '\n\nAndroid: Chrome මෙනුව (⋮) > Install app / Add to Home screen තෝරන්න.\niPhone: Safari Share බටනය > Add to Home Screen තෝරන්න.');
   });
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
