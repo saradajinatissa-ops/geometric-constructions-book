@@ -91,7 +91,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
   function open(n) {
     var file = 'pages/page' + n + '.html';
     if (window.parent && window.parent !== window) window.parent.postMessage({ go: file }, '*');   // inside the book: the book plays the sound and turns the page
-    else { tone(740, 990, 0.08, 0.12); setTimeout(function () { location.href = file; }, 120); }
+    else { tone(740, 990, 0.08, 0.12); setTimeout(function () { location.href = file + (new URLSearchParams(location.search).get('lang') === 'en' ? '?lang=en' : ''); }, 120); }
   }
 
   var list = document.getElementById('list');

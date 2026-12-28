@@ -222,6 +222,7 @@ html.ph #firstBtn span { display: none; }
     { file: 'pages/page19.html', title: 'කවකටු පෙට්ටිය' },
     { file: 'pages/page20.html', title: 'දයාබර දරුවනි' }
   ];
+  var englishEdition = new URLSearchParams(window.location.search).get('lang') === 'en';
   var TOC = 1;
   var PW = 1000, PH = 700;
 
@@ -231,6 +232,16 @@ html.ph #firstBtn span { display: none; }
   var soundBtn = document.getElementById('soundBtn'), dots = document.getElementById('dots');
   var pgTitle = document.getElementById('pgTitle'), pgNum = document.getElementById('pgNum');
   var cur = 0;
+  function pageUrl(file) { return englishEdition ? file + '?lang=en' : file; }
+  if (englishEdition) {
+    frm.src = pageUrl(PAGES[0].file);
+    document.documentElement.lang = 'en';
+    document.querySelector('link[rel="manifest"]').href = './manifest-en.webmanifest';
+    document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'Geometry Book';
+    var translator = document.createElement('script');
+    translator.src = 'pages/english.js';
+    document.head.appendChild(translator);
+  }
 
   var sfx = (function () {
     var AC = window.AudioContext || window.webkitAudioContext, ctx = null, master = null, on = true;
@@ -273,7 +284,7 @@ html.ph #firstBtn span { display: none; }
 
   function show() {
     if (pgTitle) pgTitle.textContent = PAGES[cur].title;
-    if (pgNum) pgNum.textContent = 'පිටුව ' + (cur + 1) + ' / ' + PAGES.length;
+    if (pgNum) pgNum.textContent = (englishEdition ? 'Page ' : 'පිටුව ') + (cur + 1) + ' / ' + PAGES.length;
     firstBtn.disabled = cur === 0;
     backBtn.disabled = cur === 0;
     nextBtn.disabled = cur === PAGES.length - 1;
@@ -282,10 +293,10 @@ html.ph #firstBtn span { display: none; }
   }
   function go(i) {
     i = Math.max(0, Math.min(PAGES.length - 1, i));
-    if (i === cur && frm.getAttribute('src') === PAGES[i].file) return;
+    if (i === cur && frm.getAttribute('src').split('?')[0] === PAGES[i].file) return;
     cur = i;
     frm.classList.add('fade');
-    setTimeout(function () { frm.src = PAGES[cur].file; }, 140);
+    setTimeout(function () { frm.src = pageUrl(PAGES[cur].file); }, 140);
     show();
   }
   frm.addEventListener('load', function () { frm.classList.remove('fade'); });
@@ -298,7 +309,7 @@ html.ph #firstBtn span { display: none; }
   window.addEventListener('message', function (e) {
     var m = e.data;
     if (!m || typeof m.go !== 'string') return;
-    for (var i = 0; i < PAGES.length; i++) if (PAGES[i].file === m.go) { sfx.pick(); go(i); return; }
+    for (var i = 0; i < PAGES.length; i++) if (PAGES[i].file === m.go.split('?')[0]) { sfx.pick(); go(i); return; }
   });
 
   document.addEventListener('keydown', function (e) {
@@ -336,8 +347,12 @@ html.ph #firstBtn span { display: none; }
       installBtn.disabled = true;
       return;
     }
-    var installUrl = 'https://saradajinatissa-ops.github.io/geometric-constructions-book/';
-    window.alert('මෙම link එකෙන් පොත open කරන්න:\n' + installUrl + '\n\nAndroid: Chrome මෙනුව (⋮) > Install app / Add to Home screen තෝරන්න.\niPhone: Safari Share බටනය > Add to Home Screen තෝරන්න.');
+    var installUrl = 'https://saradajinatissa-ops.github.io/geometric-constructions-book/' + (englishEdition ? 'english.html' : '');
+    if (englishEdition) {
+      window.alert('Open the English edition using this link:\n' + installUrl + '\n\nAndroid: Open the Chrome menu (⋮) and choose Install app / Add to Home screen.\niPhone: In Safari, tap Share > Add to Home Screen.');
+    } else {
+      window.alert('මෙම link එකෙන් පොත open කරන්න:\n' + installUrl + '\n\nAndroid: Chrome මෙනුව (⋮) > Install app / Add to Home screen තෝරන්න.\niPhone: Safari Share බටනය > Add to Home Screen තෝරන්න.');
+    }
   });
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

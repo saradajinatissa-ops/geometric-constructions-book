@@ -1,5 +1,10 @@
 /* ෆෝන් තිර සඳහා: පුවරුව තිරයේම රැඳේ, උපදෙස් කොටස පමණක් අනුචලනය වේ. "ලොකු කරන්න" බොත්තම. */
 (function () {
+  if (new URLSearchParams(location.search).get('lang') === 'en' && !window.translateEnglish) {
+    var translator = document.createElement('script');
+    translator.src = 'english.js';
+    document.head.appendChild(translator);
+  }
   var css = document.createElement('style');
   var L = 'html.lesson ';
   css.textContent =
