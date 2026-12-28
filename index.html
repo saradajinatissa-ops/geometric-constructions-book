@@ -27,7 +27,7 @@
   --shadow: rgba(0, 0, 0, 0.25);
   color-scheme: light;
 }
-html, body { height: 100%; }
+html, body { height: 100%; height: 100dvh; }
 body {
   margin: 0;
   background: var(--bg);
@@ -43,6 +43,7 @@ body {
   padding-right: max(6px, env(safe-area-inset-right, 0px));
   gap: 5px;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 #bar { display: none; }
@@ -118,8 +119,17 @@ body {
   #dots { display: none; }
   #btns { width: 100%; flex-wrap: nowrap; gap: 4px; }
   .nb { flex: 1 1 auto; justify-content: center; min-height: 46px; padding: 0 4px; }
-  .nb.snd, #installBtn { flex: 0 0 40px; padding: 0; }
-  #installBtn span, #firstBtn span { display: none; }
+  .nb.snd { flex: 0 0 40px; padding: 0; }
+  #installBtn { flex: 0 0 68px; padding: 0 5px; font-size: 12px; }
+  #firstBtn span { display: none; }
+}
+@media (orientation: portrait) and (max-width: 360px) {
+  #installBtn { flex-basis: 44px; padding: 0; }
+  #installBtn span { display: none; }
+}
+@media (orientation: portrait) and (max-width: 360px) {
+  html.ph #installBtn { flex-basis: 44px; padding: 0; }
+  html.ph #installBtn span { display: none; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   body { flex-direction: row; padding-bottom: 0; }
@@ -135,8 +145,9 @@ html.ph { overflow: hidden; }
 html.ph #dots { display: none; }
 html.ph #btns { width: 100%; flex-wrap: nowrap; gap: 4px; }
 html.ph .nb { flex: 1 1 auto; justify-content: center; min-height: 46px; padding: 0 4px; }
-html.ph .nb.snd, html.ph #installBtn { flex: 0 0 40px; padding: 0; }
-html.ph #installBtn span, html.ph #firstBtn span { display: none; }
+html.ph .nb.snd { flex: 0 0 40px; padding: 0; }
+html.ph #installBtn { flex: 0 0 68px; padding: 0 5px; font-size: 12px; }
+html.ph #firstBtn span { display: none; }
 #ver { position: fixed; right: 4px; top: 2px; font: 11px sans-serif; color: #6b7d77; pointer-events: none; z-index: 5; }
 </style></head><body>
 
@@ -162,17 +173,24 @@ html.ph #installBtn span, html.ph #firstBtn span { display: none; }
 
 <div id="ver">v3</div>
 <script>
-/* ඇතැම් ෆෝන් ගොනු-දර්ශක පිටුව පරිගණක පළලින් පෙන්වයි. එවිට ෆෝන් පළලට නැවත සකසයි. */
+/* Use the phone's real CSS viewport; do not scale the whole document. */
 (function () {
   function adapt() {
     var b = document.body, de = document.documentElement;
-    b.style.cssText = ''; de.classList.remove('ph');
+    b.style.position = '';
+    b.style.left = '';
+    b.style.top = '';
+    b.style.margin = '';
+    b.style.width = '';
+    b.style.height = '';
+    b.style.minHeight = '';
+    b.style.transform = '';
+    b.style.transformOrigin = '';
+    de.classList.remove('ph');
     var touch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
     var short = Math.min(screen.width, screen.height), w = window.innerWidth, h = window.innerHeight;
     if (!touch || !(short > 0 && short <= 600) || h <= w || w < 700) return;
-    var k = w / short;
     de.classList.add('ph');
-    b.style.cssText = 'position:fixed;left:0;top:0;margin:0;width:' + short + 'px;height:' + (h / k) + 'px;min-height:0;transform-origin:0 0;transform:scale(' + k + ')';
   }
   adapt();
   window.addEventListener('resize', adapt);
