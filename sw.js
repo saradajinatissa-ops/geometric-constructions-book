@@ -1,11 +1,14 @@
-var CACHE_NAME = 'geomatrical-cons-book-v4';
+var CACHE_NAME = 'geomatrical-cons-book-v5';
 var CORE_ASSETS = [
   './',
   './index.html',
+  './english.html',
   './manifest.webmanifest',
+  './manifest-en.webmanifest',
   './icons/geocon-192.png',
   './icons/geocon-512.png',
   './pages/phone.js',
+  './pages/english.js',
   './pages/page-1.html',
   './pages/page0.html',
   './pages/page1.html',
@@ -64,7 +67,7 @@ self.addEventListener('fetch', function (event) {
       }
       return response;
     }).catch(function () {
-      return caches.match(event.request).then(function (cached) {
+      return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
         if (cached) return cached;
         if (event.request.mode === 'navigate') return caches.match('./index.html');
         return new Response('Offline: this resource is not cached.', {

@@ -1,4 +1,4 @@
-<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;}body{margin:0}</style></head><body><title>විභාග ප්‍රශ්නපත්‍රවල ගැටලු</title>
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;}body{margin:0}</style><script src="english.js"></script></head><body><title>විභාග ප්‍රශ්නපත්‍රවල ගැටලු</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
 <style>
@@ -778,6 +778,7 @@ body {
       'BA හා BE පාද අතර චාප කැපුණු ලක්ෂ්‍ය දෙකේ දුර කවකටුවෙන් ගෙන, AB පාදයේ A හි චාපය කැපුණු ලක්ෂ්‍යයේ සිට එම චාපය කපමු.',
       'A හා එම චාප කැපුම් ලක්ෂ්‍යය යා කරමු. එය දික් කළ BE පාදය කපන තැන P ලෙස නම් කරමු. ∠ABE ට සමාන ∠BAP, A මත පිටපත් වී ඇත. ඒ නිසා ABP සමද්විපාද ත්‍රිකෝණයකි.'
     ];
+    if (window.translateEnglish) TX = TX.map(window.translateEnglish);
     function op(f) { ops.push({ t: TX[k++], s: f }); }
     // 60 degrees at A
     var r1 = 90, X = { x: A.x + r1, y: A.y }, Y60 = { x: A.x + r1 * Math.cos(Math.PI / 3), y: A.y - r1 * Math.sin(Math.PI / 3) };
