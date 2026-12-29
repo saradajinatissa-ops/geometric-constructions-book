@@ -66,9 +66,10 @@ purpose
 :
 "any"
 
-
+}
 1
 :
+
 {
 
 src
@@ -86,4 +87,7 @@ type
 purpose
 :
 "maskable"
-}]}
+}
+]
+
+}
