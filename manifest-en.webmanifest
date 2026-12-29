@@ -2,23 +2,23 @@
 
 id
 :
-"./index.html?lang=si"
+"./index.html?lang=en"
 
 name
 :
-"ජ්‍යාමිතික නිර්මාණ (SI)"
+"Geometric Constructions (EN)"
 
 short_name
 :
-"Geo SI"
+"Geo EN"
 
 description
 :
-"6–11 ශ්‍රේණි සඳහා අන්තර්ක්‍රියාකාරී ජ්‍යාමිතික නිර්මාණ පොත."
+"An interactive geometric constructions book for Grades 6–11."
 
 start_url
 :
-"./index.html?lang=si"
+"./index.html?lang=en"
 
 scope
 :
@@ -85,4 +85,5 @@ type
 
 purpose
 :
-"maskable"}
+"maskable"
+}]}
